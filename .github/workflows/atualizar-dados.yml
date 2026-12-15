@@ -1,0 +1,56 @@
+name: Atualizar dados da ANP
+
+on:
+  schedule:
+    # Toda segunda-feira às 09:17 UTC (06:17 em Brasília), depois da publicação semanal da ANP.
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements-dev.txt
+
+      - name: Testes
+        run: pytest -q
+
+      - name: Executar pipeline
+        id: pipeline
+        continue-on-error: true
+        run: python -m pipeline
+
+      - name: Publicar dados atualizados
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/historico_semanal.csv data/execucoes.json docs/data/painel.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nada novo para publicar."
+          else
+            git commit -m "Dados ANP: execução de $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Sinalizar falha do pipeline
+        if: steps.pipeline.outcome == 'failure'
+        run: |
+          echo "::error::O pipeline falhou. O motivo ficou registrado em data/execucoes.json."
+          exit 1
