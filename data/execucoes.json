@@ -1,0 +1,16 @@
+[
+ {
+  "id": 1,
+  "iniciado_em": "2026-12-15T01:11:34Z",
+  "finalizado_em": "2026-12-15T01:11:52Z",
+  "fontes": "[\"https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/qus/ultimas-4-semanas-gasolina-etanol.csv\", \"https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/qus/ultimas-4-semanas-diesel-gnv.csv\"]",
+  "linhas_lidas": 66826,
+  "aceitas": 66826,
+  "rejeitadas": 0,
+  "duplicadas": 0,
+  "inseridas": 66826,
+  "atualizadas": 0,
+  "status": "sucesso",
+  "detalhes": "{\"rejeicoes\": {}}"
+ }
+]
