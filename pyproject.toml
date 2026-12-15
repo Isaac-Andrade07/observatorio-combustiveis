@@ -1,0 +1,16 @@
+[project]
+name = "observatorio-combustiveis"
+version = "1.0.0"
+description = "Pipeline de dados e painel com os preços de combustíveis pesquisados pela ANP"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
