@@ -14,7 +14,7 @@
     <div class="conteudo">
       <p class="sobretitulo">Dados abertos da ANP</p>
       <h1>Observatório de Preços de Combustíveis</h1>
-      <p class="descricao">Preços pesquisados semanalmente pela ANP em postos de todo o país, tratados por um pipeline em Python e SQL que roda sozinho toda semana.</p>
+      <p class="descricao">Preços semanais da ANP em todo o país.</p>
       <p class="atualizacao" id="atualizacao">Carregando dados...</p>
     </div>
   </header>
@@ -38,7 +38,7 @@
     <section class="grade">
       <article class="bloco largo">
         <h2>Evolução semanal do preço médio</h2>
-        <p class="nota">Média de todas as coletas da semana (domingo a sábado), no Brasil e no estado selecionado.</p>
+        <p class="nota">Média semanal</p>
         <div class="grafico"><canvas id="grafico-serie"></canvas></div>
       </article>
 
@@ -49,19 +49,19 @@
 
       <article class="bloco">
         <h2>Etanol ou gasolina?</h2>
-        <p class="nota">Relação entre os preços médios das últimas 4 semanas. Até <span id="paridade-ref">70%</span>, o etanol tende a compensar.</p>
+        <p class="nota">Últimas 4 semanas. Até 70%, o etanol compensa.</p>
         <div class="tabela-rolagem"><table id="tabela-paridade"></table></div>
       </article>
 
       <article class="bloco">
         <h2 id="titulo-postos">Postos mais baratos</h2>
-        <p class="nota">Último preço de cada posto nos 30 dias anteriores à coleta mais recente na cidade.</p>
+        <p class="nota">Últimos 30 dias</p>
         <div class="tabela-rolagem"><table id="tabela-postos"></table></div>
       </article>
 
       <article class="bloco">
         <h2>Municípios mais baratos</h2>
-        <p class="nota">Última semana, municípios com pelo menos 3 coletas.</p>
+        <p class="nota">Última semana</p>
         <table id="tabela-baratos"></table>
       </article>
 
@@ -73,19 +73,18 @@
 
       <article class="bloco">
         <h2>Vale pesquisar antes de abastecer?</h2>
-        <p class="nota">Diferença entre o posto mais barato e o mais caro de cada estado na última semana.</p>
+        <p class="nota">Última semana</p>
         <div class="tabela-rolagem"><table id="tabela-dispersao"></table></div>
       </article>
 
       <article class="bloco">
         <h2>Preço por bandeira</h2>
-        <p class="nota">Últimas 4 semanas, comparado com a média nacional do combustível.</p>
+        <p class="nota">Últimas 4 semanas</p>
         <table id="tabela-bandeiras"></table>
       </article>
 
       <article class="bloco largo">
         <h2>Qualidade dos dados</h2>
-        <p class="nota">Cada execução do pipeline registra quantas linhas leu, quantas aceitou e por que rejeitou as demais.</p>
         <div class="tabela-rolagem"><table id="tabela-execucoes"></table></div>
       </article>
     </section>
@@ -94,7 +93,7 @@
   <footer class="rodape">
     <div class="conteudo">
       <p>Fonte: ANP, Série Histórica de Preços de Combustíveis (Levantamento de Preços de Combustíveis), licença CC BY. Os valores são preços de venda ao consumidor coletados em uma amostra de postos.</p>
-      <p>Projeto de Isaac Andrade. Código, consultas SQL e documentação no <a href="https://github.com/Isaac-Andrade07/observatorio-combustiveis">GitHub</a>.</p>
+      <p>Feito por Isaac Raphael</p>
     </div>
   </footer>
 </body>
